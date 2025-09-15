@@ -1,2 +1,13 @@
 @import "tailwindcss";
+/* @tailwind utilities; */
+@theme {
+  --font-montserrat: "Montserrat", sans-serif;
+}
 @plugin "daisyui";
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("assets/fonts/montserrat/Montserrat-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+}
