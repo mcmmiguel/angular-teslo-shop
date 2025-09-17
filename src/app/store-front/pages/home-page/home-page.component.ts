@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { ProductsService } from '@products/services/products.service';
-import { ProductCardComponent } from '@store-front/components/product-card/product-card.component';
+import { ProductCardComponent } from '@products/components/product-card/product-card.component';
 import { rxResource } from '@angular/core/rxjs-interop';
 
 @Component({
