@@ -12,12 +12,19 @@ import {
   withInterceptors,
 } from '@angular/common/http';
 import { loggingInterceptor } from '@shared/interceptors/logging.interceptor';
+import { authInterceptor } from '@auth/interceptors/auth.interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
     provideRouter(routes),
-    provideHttpClient(withFetch(), withInterceptors([loggingInterceptor])),
+    provideHttpClient(
+      withFetch(),
+      withInterceptors([
+        // loggingInterceptor,
+        authInterceptor,
+      ])
+    ),
   ],
 };
