@@ -46,7 +46,7 @@ export class RegisterPageComponent {
         if (isSuccessful) {
           this.isRegistered.set(true);
           // this.registerForm.markAllAsTouched();
-          // this.router.navigateByUrl('/');
+          this.router.navigateByUrl('/auth/login');
           return;
         }
 
