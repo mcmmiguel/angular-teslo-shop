@@ -69,8 +69,19 @@ export class ProductsService {
   updateProduct(id: string, productLike: Partial<Product>) {
     return this.http
       .patch<Product>(`${baseUrl}/products/${id}`, productLike)
-      .subscribe((product) => {
-        console.log('Producto actualizado');
-      });
+      .pipe(tap((product) => this.updateProductCache(product)));
+  }
+
+  updateProductCache(product: Product) {
+    const productId = product.id;
+
+    this.productCache.set(productId, product);
+
+    this.productsCache.forEach((productResponse) => {
+      productResponse.products = productResponse.products.map(
+        (currentProduct) =>
+          currentProduct.id === productId ? product : currentProduct
+      );
+    });
   }
 }
