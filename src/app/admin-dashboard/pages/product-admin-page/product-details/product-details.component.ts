@@ -9,6 +9,7 @@ import {
 } from '@angular/forms';
 import { FormUtils } from '@utils/form-utils';
 import { FormErrorLabelComponent } from '@shared/components/form-error-label/form-error-label.component';
+import { ProductsService } from '@products/services/products.service';
 
 @Component({
   selector: 'product-details',
@@ -21,6 +22,8 @@ import { FormErrorLabelComponent } from '@shared/components/form-error-label/for
 })
 export class ProductDetailsComponent implements OnInit {
   product = input.required<Product>();
+
+  productsService = inject(ProductsService);
 
   fb = inject(FormBuilder);
   productForm = this.fb.group({
@@ -61,11 +64,23 @@ export class ProductDetailsComponent implements OnInit {
     } else {
       currentSizes.push(size);
     }
-
     this.productForm.patchValue({ sizes: currentSizes });
   }
 
   onSubmmit() {
     const isValid = this.productForm.valid;
+    this.productForm.markAllAsTouched();
+
+    if (!isValid) return;
+    const formValue = this.productForm.value;
+    const productLike: Partial<Product> = {
+      ...(formValue as any),
+      tags: formValue.tags
+        ?.toLowerCase()
+        .split(',')
+        .map((tag) => tag.trim() ?? []),
+    };
+
+    this.productsService.updateProduct(this.product().id, productLike);
   }
 }

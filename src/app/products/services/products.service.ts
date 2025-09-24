@@ -65,4 +65,12 @@ export class ProductsService {
       tap((resp) => this.productCache.set(id, resp))
     );
   }
+
+  updateProduct(id: string, productLike: Partial<Product>) {
+    return this.http
+      .patch<Product>(`${baseUrl}/products/${id}`, productLike)
+      .subscribe((product) => {
+        console.log('Producto actualizado');
+      });
+  }
 }
