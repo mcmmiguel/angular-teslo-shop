@@ -7,7 +7,11 @@ const baseUrl = environment.baseUrl;
   name: 'productImage',
 })
 export class ProductImagePipe implements PipeTransform {
-  transform(value: string | string[]): any {
+  transform(value: null | string | string[]): any {
+    if (value === null) {
+      return 'assets/images/image.png';
+    }
+
     if (typeof value === 'string') {
       return value.length > 0
         ? `${baseUrl}/files/product/${value}`
