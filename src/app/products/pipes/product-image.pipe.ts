@@ -12,6 +12,10 @@ export class ProductImagePipe implements PipeTransform {
       return 'assets/images/image.png';
     }
 
+    if (typeof value === 'string' && value.startsWith('blob:')) {
+      return value;
+    }
+
     if (typeof value === 'string') {
       return value.length > 0
         ? `${baseUrl}/files/product/${value}`
